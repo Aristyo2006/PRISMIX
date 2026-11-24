@@ -1,0 +1,755 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #000000;
+  --surface-1: #080808;
+  --surface-2: #0d0d0d;
+  --surface-3: #121212;
+  --surface-hover: #171717;
+  --border-subtle: #1a1a1a;
+  --border-strong: #2a2a2a;
+  --text-primary: #f5f5f5;
+  --text-secondary: #b0b0b0;
+  --text-muted: #828282;
+
+  --accent-primary: #00d5e8;
+  --accent-primary-hover: #38bdf8;
+  --accent-primary-fg: #000000;
+  --accent-primary-muted: rgba(0, 213, 232, 0.12);
+  --accent-secondary: #5ea8b6;
+  --accent-bronze: #c6ae73;
+
+  --status-green: #22c55e;
+  --status-green-bg: rgba(34, 197, 94, 0.14);
+  --status-amber: #f59e0b;
+  --status-amber-bg: rgba(245, 158, 11, 0.14);
+  --status-red: #ef4444;
+  --status-red-bg: rgba(239, 68, 68, 0.14);
+
+  --focus-ring: #38bdf8;
+
+  /* Subtle dark neumorphic relief without harsh light halos */
+  --neu-raised:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.045),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.8),
+    0 4px 12px rgba(0, 0, 0, 0.85),
+    0 1px 3px rgba(0, 0, 0, 0.9);
+  --neu-panel:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.035),
+    0 2px 8px rgba(0, 0, 0, 0.75);
+  --neu-inset:
+    inset 0 2px 5px rgba(0, 0, 0, 0.92),
+    inset 0 1px 2px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.035);
+  --neu-control:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.75),
+    0 2px 4px rgba(0, 0, 0, 0.7);
+  --neu-control-pressed:
+    inset 0 2px 4px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(0, 0, 0, 0.75);
+
+  --oobe-scrim: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.74) 0%,
+    rgba(0, 0, 0, 0.82) 55%,
+    rgba(0, 0, 0, 0.94) 100%
+  );
+  --oobe-stage-bg: #000000;
+  --oobe-foreground-bg: #050505;
+  --oobe-visual-scrim: linear-gradient(
+    155deg,
+    rgba(0, 0, 0, 0.68) 0%,
+    rgba(0, 0, 0, 0.82) 55%,
+    rgba(0, 0, 0, 0.95) 100%
+  );
+  --oobe-visual-edge-fade: linear-gradient(
+    90deg,
+    rgba(5, 5, 5, 0) 0%,
+    rgba(5, 5, 5, 0.88) 78%,
+    #050505 100%
+  );
+  --logo-plate-bg: transparent;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  /* Extracted PRISMIX Studio Warm Ivory & Olive-Stone Identity */
+  --background: #e6e7e1;
+  --surface-1: #ecede7;
+  --surface-2: #f3f5ef;
+  --surface-3: #ddded7;
+  --surface-hover: #e2e4dc;
+  --border-subtle: rgba(26, 27, 23, 0.08);
+  --border-strong: rgba(26, 27, 23, 0.16);
+  --text-primary: #1a1b17;
+  --text-secondary: #3f4139;
+  --text-muted: #5c5e54;
+
+  --accent-primary: #008c99;
+  --accent-primary-hover: #0284c7;
+  --accent-primary-fg: #f8faf8;
+  --accent-primary-muted: rgba(0, 140, 153, 0.12);
+  --accent-secondary: #4a8c99;
+  --accent-bronze: #9a7d3e;
+
+  --status-green: #15803d;
+  --status-green-bg: rgba(21, 128, 61, 0.12);
+  --status-amber: #b45309;
+  --status-amber-bg: rgba(180, 83, 9, 0.12);
+  --status-red: #b91c1c;
+  --status-red-bg: rgba(185, 28, 28, 0.12);
+
+  --focus-ring: #0284c7;
+
+  /* Refined, soft tactile light neumorphism without harsh dark bevels */
+  --neu-raised:
+    0 1px 2px rgba(26, 27, 23, 0.05),
+    0 8px 20px rgba(26, 27, 23, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --neu-panel:
+    0 1px 2px rgba(26, 27, 23, 0.04),
+    0 4px 12px rgba(26, 27, 23, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  --neu-inset:
+    inset 0 1px 3px rgba(26, 27, 23, 0.07),
+    inset 0 0 0 1px rgba(26, 27, 23, 0.03),
+    0 1px 0 rgba(255, 255, 255, 0.7);
+  --neu-control:
+    0 1px 2px rgba(26, 27, 23, 0.06),
+    0 2px 6px rgba(26, 27, 23, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --neu-control-pressed:
+    inset 0 1px 3px rgba(26, 27, 23, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.6);
+
+  --oobe-scrim: linear-gradient(
+    180deg,
+    rgba(26, 27, 23, 0.56) 0%,
+    rgba(26, 27, 23, 0.64) 55%,
+    rgba(26, 27, 23, 0.76) 100%
+  );
+  --oobe-stage-bg: #141512;
+  --oobe-foreground-bg: #e6e7e1;
+  --oobe-visual-scrim: linear-gradient(
+    155deg,
+    rgba(20, 21, 18, 0.58) 0%,
+    rgba(20, 21, 18, 0.78) 55%,
+    rgba(20, 21, 18, 0.92) 100%
+  );
+  --oobe-visual-edge-fade: linear-gradient(
+    90deg,
+    rgba(20, 21, 18, 0) 0%,
+    rgba(20, 21, 18, 0.65) 100%
+  );
+  --logo-plate-bg: #1a1b17;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* {
+  border-color: var(--border-subtle);
+}
+
+html,
+body {
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.neu-raised {
+  background-color: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--neu-raised);
+}
+
+.neu-panel {
+  background-color: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--neu-panel);
+}
+
+.neu-inset {
+  background-color: var(--surface-3);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--neu-inset);
+}
+
+.neu-control {
+  background-color: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--neu-control);
+}
+
+.neu-control:active:not(:disabled) {
+  box-shadow: var(--neu-control-pressed);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@keyframes oobeFadeEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes oobeBackdropDrift {
+  0% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.075) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+@keyframes oobeCurtainReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes oobeCurtainExit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes oobeCurtainHairline {
+  from {
+    transform: scaleX(0);
+    opacity: 0.45;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes oobeFirstScreenEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes oobeSlideForward {
+  from {
+    opacity: 0;
+    transform: translate3d(22px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes oobeSlideBackward {
+  from {
+    opacity: 0;
+    transform: translate3d(-22px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes oobeVisualEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes oobeStaggerUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes oobeExitWorkspace {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+}
+
+/* Official Logo Cloud.svg element choreography */
+@keyframes oobeLogoCircleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes oobeLogoFacetTopIn {
+  from {
+    opacity: 0;
+    transform: translate3d(-24px, -12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes oobeLogoFacetBottomIn {
+  from {
+    opacity: 0;
+    transform: translate3d(24px, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes oobeLogoCyanBarIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scaleY(0.75);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+}
+
+@keyframes oobeLogoCyanBarAmbient {
+  0%,
+  100% {
+    opacity: 0.84;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes oobeLogoWordmarkIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Vector audio & topology animations */
+@keyframes oobeCurveDraw {
+  from {
+    stroke-dashoffset: 480;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes oobeMeterPulse {
+  0%,
+  100% {
+    transform: scaleY(0.78);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes oobePacketRight {
+  0% {
+    transform: translate3d(-32px, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(118px, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes oobePacketLeft {
+  0% {
+    transform: translate3d(118px, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-32px, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes oobeDspPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes oobeFlowLine {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes oobeRingDraw {
+  from {
+    stroke-dashoffset: 252;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes oobeCheckDraw {
+  from {
+    stroke-dashoffset: 64;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes oobeAuthMorph {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes oobeUserDraw {
+  from {
+    stroke-dashoffset: 180;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes oobeUserMorphPulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  55% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.oobe-logo-enter {
+  animation: oobeFadeEnter 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.oobe-backdrop-drift {
+  animation: oobeBackdropDrift 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.oobe-curtain-reveal {
+  animation: oobeCurtainReveal 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.oobe-curtain-exit {
+  animation: oobeCurtainExit 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.oobe-curtain-hairline {
+  transform-origin: left center;
+  animation: oobeCurtainHairline 1450ms cubic-bezier(0.22, 1, 0.36, 1) 250ms both;
+}
+
+.oobe-first-screen-enter {
+  animation: oobeFirstScreenEnter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.oobe-enter-forward {
+  animation: oobeSlideForward 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.oobe-enter-backward {
+  animation: oobeSlideBackward 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.oobe-visual-enter {
+  animation: oobeVisualEnter 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.oobe-exit-workspace {
+  animation: oobeExitWorkspace 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.oobe-stagger-1 {
+  animation: oobeStaggerUp 460ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+}
+
+.oobe-stagger-2 {
+  animation: oobeStaggerUp 460ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+.oobe-stagger-3 {
+  animation: oobeStaggerUp 460ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+}
+
+.oobe-stagger-4 {
+  animation: oobeStaggerUp 460ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both;
+}
+
+.oobe-native-logo-stage svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.oobe-native-logo-animated svg circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: oobeLogoCircleIn 600ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both;
+}
+
+.oobe-native-logo-animated svg polygon {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.oobe-native-logo-animated svg polygon:nth-of-type(1) {
+  animation: oobeLogoFacetTopIn 580ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+.oobe-native-logo-animated svg polygon:nth-of-type(2) {
+  animation: oobeLogoFacetBottomIn 580ms cubic-bezier(0.22, 1, 0.36, 1) 220ms both;
+}
+
+.oobe-native-logo-animated svg polygon:nth-of-type(3) {
+  animation: oobeLogoCyanBarIn 500ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
+}
+
+.oobe-native-logo-animated svg polygon:nth-of-type(4) {
+  animation: oobeLogoCyanBarIn 500ms cubic-bezier(0.22, 1, 0.36, 1) 390ms both;
+}
+
+.oobe-native-logo-animated svg polygon:nth-of-type(5) {
+  animation: oobeLogoCyanBarIn 500ms cubic-bezier(0.22, 1, 0.36, 1) 480ms both;
+}
+
+/* Native <text> inside logo-cloud.svg uses SVG transform="matrix(...)": animate opacity only */
+.oobe-native-logo-animated svg text:nth-of-type(1) {
+  animation: oobeLogoWordmarkIn 520ms cubic-bezier(0.22, 1, 0.36, 1) 560ms both;
+}
+
+.oobe-native-logo-animated svg text:nth-of-type(2) {
+  animation: oobeLogoWordmarkIn 520ms cubic-bezier(0.22, 1, 0.36, 1) 720ms both;
+}
+
+.oobe-native-logo-ambient svg polygon:nth-of-type(3) {
+  animation: oobeLogoCyanBarAmbient 3.2s ease-in-out 0ms infinite;
+}
+
+.oobe-native-logo-ambient svg polygon:nth-of-type(4) {
+  animation: oobeLogoCyanBarAmbient 3.2s ease-in-out 360ms infinite;
+}
+
+.oobe-native-logo-ambient svg polygon:nth-of-type(5) {
+  animation: oobeLogoCyanBarAmbient 3.2s ease-in-out 720ms infinite;
+}
+
+.oobe-curve-draw {
+  stroke-dasharray: 480;
+  stroke-dashoffset: 480;
+  animation: oobeCurveDraw 1000ms cubic-bezier(0.22, 1, 0.36, 1) 120ms forwards;
+}
+
+.oobe-meter-bar {
+  transform-origin: bottom center;
+  animation: oobeMeterPulse 2.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.oobe-packet-right {
+  animation: oobePacketRight 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.oobe-packet-left {
+  animation: oobePacketLeft 2.1s cubic-bezier(0.22, 1, 0.36, 1) 950ms infinite;
+}
+
+.oobe-dsp-pulse {
+  animation: oobeDspPulse 2.4s ease-in-out infinite;
+}
+
+.oobe-flow-line {
+  animation: oobeFlowLine 1.8s linear infinite;
+}
+
+.oobe-ring-draw {
+  stroke-dasharray: 252;
+  stroke-dashoffset: 252;
+  animation: oobeRingDraw 720ms cubic-bezier(0.22, 1, 0.36, 1) 80ms forwards;
+}
+
+.oobe-check-draw {
+  stroke-dasharray: 64;
+  stroke-dashoffset: 64;
+  animation: oobeCheckDraw 420ms cubic-bezier(0.22, 1, 0.36, 1) 520ms forwards;
+}
+
+.oobe-auth-morph {
+  animation: oobeAuthMorph 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.oobe-user-draw {
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  animation: oobeUserDraw 760ms cubic-bezier(0.22, 1, 0.36, 1) 80ms forwards;
+}
+
+.oobe-user-morph {
+  transform-origin: center;
+  animation: oobeUserMorphPulse 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .oobe-logo-enter,
+  .oobe-backdrop-drift,
+  .oobe-curtain-reveal,
+  .oobe-curtain-exit,
+  .oobe-curtain-hairline,
+  .oobe-first-screen-enter,
+  .oobe-enter-forward,
+  .oobe-enter-backward,
+  .oobe-visual-enter,
+  .oobe-exit-workspace,
+  .oobe-stagger-1,
+  .oobe-stagger-2,
+  .oobe-stagger-3,
+  .oobe-stagger-4,
+  .oobe-meter-bar,
+  .oobe-packet-right,
+  .oobe-packet-left,
+  .oobe-dsp-pulse,
+  .oobe-flow-line {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  .oobe-native-logo-animated svg circle,
+  .oobe-native-logo-animated svg polygon,
+  .oobe-native-logo-animated svg text,
+  .oobe-native-logo-ambient svg polygon {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  .oobe-curve-draw,
+  .oobe-ring-draw,
+  .oobe-check-draw,
+  .oobe-user-draw {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+  }
+
+  .oobe-auth-morph,
+  .oobe-user-morph {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

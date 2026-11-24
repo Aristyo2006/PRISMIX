@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 2048 2048">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#New_Gradient_Swatch_1);
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4 {
+        stroke: #000;
+        stroke-miterlimit: 10;
+        stroke-width: .25px;
+      }
+
+      .cls-2 {
+        fill: #202329;
+      }
+
+      .cls-3 {
+        fill: #00d5e8;
+      }
+
+      .cls-4 {
+        fill: url(#linear-gradient);
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="735.5" y1="849.28" x2="1421.03" y2="849.28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#ccc"/>
+    </linearGradient>
+    <linearGradient id="New_Gradient_Swatch_1" data-name="New Gradient Swatch 1" x1="952.48" y1="1281.75" x2="1455.48" y2="1281.75" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#ccc"/>
+    </linearGradient>
+  </defs>
+  <circle class="cls-2" cx="1024" cy="1074.12" r="792.51"/>
+  <g>
+    <polygon class="cls-4" points="736.1 774.59 1269.89 1118.26 1421.03 1024.64 735.5 580.3 736.1 774.59"/>
+    <polygon class="cls-1" points="952.48 1338.82 952.48 1513.74 1455.48 1217.29 1455.48 1049.76 952.48 1338.82"/>
+    <polygon class="cls-3" points="742.3 1567.94 742.3 1395.49 914.49 1292.02 914.49 1464.47 742.3 1567.94"/>
+    <polygon class="cls-3" points="742.3 1361 742.3 1257.53 914.49 1154.05 914.49 1252.6 742.3 1361"/>
+    <polygon class="cls-3" points="742.3 1224.47 742.3 820.37 914.49 928.22 914.49 1116.07 742.3 1224.47"/>
+  </g>
+</svg>

@@ -1,157 +1,64 @@
-# PRISMIX
+# PRISMIX Cloud Recall
 
-> **High-Performance Digital Audio Mixing Console & Live DSP Engine**
+Official cloud library, scene & preset management, NAM/FX catalog, account management, and offline-first synchronization platform for the **PRISMIX** digital audio mixer ecosystem.
 
-PRISMIX (`AudioCore`) is a modular digital mixing console and live DSP workstation built in **C++20** (with a standalone **C++17** core DSP & hardware audio library) and powered by a hardware-grade **LVGL 9** user interface over **SDL2**. Designed for live performance, studio tracking, and guitar/instrument rigs, PRISMIX combines realtime native audio processing, flexible multi-backend I/O, native LV2 & NAM Lite neural modeling, PatchStorage catalog discovery, PIN-secured Web remote control, and an offline/live DSP Test Bench.
+This project is completely independent from **PRISMIX Studio (`AudioCore3`)** and **PRISMIX-HCU**.
 
----
+## Features
 
-## Highlights & Features
+- **Google Drive-inspired Library**: Folders, grid/list views, search, multi-facet filters, sorting, upload/download via private signed URLs, rename, move, duplicate, share, Trash, and restore.
+- **PRISMIX Scene & Preset Management**: Schema-versioned mixer scenes compatible with `AudioCore3` (`schema_version = 1`), immutable scene version history, and structured presets (Channel, 4-band Parametric EQ, 31-band ISO GEQ, Compressor, Gate, Limiter, Dynamics, Pedalboard).
+- **Browser Configuration Editors**: Dedicated editors for Scenes, EQ/GEQ, Dynamics, and FX parameter metadata with Zod validation and unsaved-change detection (actual DSP audio processing remains strictly in PRISMIX Studio / AudioCore).
+- **FX & NAM Libraries**: Official built-in PRISMIX DSP parameter descriptors, custom LV2/FX package storage, `.nam` Neural Amp Modeler inspection against S905X real-time budgets, and authorized Tone3000 attribution/license tracking.
+- **Device Pairing & Sync**: Short-lived, single-use, rate-limited device pairing with revocable `pmx_dev_*` tokens and offline-first conflict detection (`local_newer`, `cloud_newer`, `both_modified`).
+- **Security**: Supabase Auth, server-side cookie SSR sessions, PostgreSQL Row Level Security (`FORCE ROW LEVEL SECURITY`), private Supabase Storage bucket (`prismix-vault`), magic-byte upload validation, and audit logging.
 
-### 🎛️ Hardware-Grade Live Mixing Console
-- **Scalable Channel & Bus Architecture**: Dynamic input strip allocation (`0` to `32` channels, Mono or Stereo) plus `4` stereo AUX buses and a dedicated Master L/R bus with scene persistence.
-- **Dedicated Section Navigation**: Quick access across 7 console views: **Mixer**, **Channel**, **EQ**, **Dynamics**, **FX**, **Routing**, and **System**.
-- **Interactive EQ & Real-Time Spectrum Analyzer (RTA)**:
-  - **4-Band Parametric EQ**: Drag-and-drop filter nodes (Low Shelf, Bell, High Shelf, HPF, LPF) with real-time frequency response curves.
-  - **31-Band Graphic EQ**: Standard 1/3-octave ISO faders with copy/reset tools.
-  - **4096-Point Hann-Windowed RTA**: Live Pre-EQ / Post-EQ spectrum overlay supporting 31-Band ISO, 63-Band, and 64-Bin smoothed FFT views with peak hold and selectable ballistics (Fast, Medium, Slow).
-- **Dynamics & Master Output Processing**:
-  - **Channel & Bus Dynamics**: Noise Gate / Expander with hold/release state telemetry and sidechain filter, Studio Compressor with interactive transfer curve and knee visualizer, and Brickwall Lookahead Limiter.
-  - **Output Time Alignment**: Dedicated Master L/R speaker alignment delay (up to 500 ms with linkable L/R channels).
-- **Semantic Theme Engine**: Built-in theme manager with 5 presets (*Graphite*, *Lexicon-Inspired*, *Studio Blue*, *Monochrome*, *Custom*) and a live 12-role RGB/Hex color customizer with hardware widget preview.
+## Requirements
 
-### 🔌 Native Plugin & Neural Amp Hosting
-- **8-Slot FX Rack**: Up to 8 ordered processor slots per input channel or AUX bus (Insert or Send/Return mode) with live Pre-FX and Post-FX stereo metering, reordering, bypass, and per-slot telemetry.
-- **Built-in Studio Processors** (with dedicated custom hardware faceplates):
-  - **Plate & Hall Reverb**: Room, Hall, Plate, and Ambience acoustic templates with configurable Pre-Delay, decay, damping, diffusion, stereo width, and HPF/LPF filters.
-  - **Stereo Dual-Tap Echo Delay**: Tempo-syncable tap delay with feedback and filtering.
-  - **Auto Feedback Suppressor (AFS)**: Live 8-notch automatic feedback detection and narrow-band suppression with per-notch status telemetry.
-  - **Rack Dynamics**: Studio Compressor (with vintage VU gain-reduction meter), Expander / Gate (with rolling history strip chart), and Brickwall Limiter (with dual input/GR needle meters).
-- **Native LV2 Host**: In-process LV2 plugin discovery and hosting (`manifest.ttl` parsing, control/audio ports) including the bundled in-tree `prismix_overdrive.lv2` plugin.
-- **NAM Lite Neural Modeling**: Integrated neural guitar amplifier and cabinet emulation supporting `.nam` models (bundled with *British Lead* and *Clean Tweed* models).
-- **Pedalboard Presets**: Save, load, and audition complete multi-unit effect chains.
+- Node.js >= 20 LTS and npm >= 10
+- A Supabase project (or local Supabase CLI stack)
 
-### 📦 PatchStorage LV2 Catalog Integration
-- **Direct Plugin Discovery**: Browse, search, filter by category/compatibility state, and sort community LV2 plugins directly from the FX modal via the PatchStorage API.
-- **Artwork & Responsive Grid**: Asynchronous thumbnail decoding and adaptive card grid reflowing down to compact 800×600 viewports.
-- **One-Click Installation**: Download, validate, unpack, and load LV2 bundles directly into channel FX racks.
+## Local Development Setup
 
-### 🌐 Full Web Remote Console & Control API
-- **Complete 7-View Browser Console**: Full industrial web mirror of the hardware console (**Mixer**, **Channel**, **EQ**, **Dynamics**, **FX**, **Routing**, and **System**) with responsive layout, interactive curves, RTA spectrum display, and live LED/VU metering.
-- **Embedded HTTP & SSE Server**: Non-blocking HTTP JSON API (`/api/state`, `/api/telemetry`, `/api/catalog`, `/api/command`) and Server-Sent Events (`/api/events`) broadcast server on port `8888` (configurable via `PRISMIX_WEB_PORT`).
-- **Bidirectional Real-Time Sync**: Instant state, fader, EQ/dynamics, FX rack, PatchStorage, and metering synchronization between the native LVGL console and connected web browsers.
-- **Local-First Binding**: Binds to `127.0.0.1` by default and dynamically rebinds to `0.0.0.0` only when LAN access is explicitly enabled by an authenticated user.
+1. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-### 🔒 Security, Network & System Authority
-- **Shared PIN & Session Authority**: Unified security policy across the LVGL console and Web UI using salted `yescrypt` (`libxcrypt`) PIN hashing, per-client rate limiting, and in-memory 256-bit `HttpOnly` session tokens.
-- **Console Lock & LAN Policy**: Instant console locking and explicit LAN remote-access toggling from either the System screen or Web UI.
-- **System & Wi-Fi Management**: Asynchronous `nmcli` NetworkManager Wi-Fi scanning/connection and safe system power controls (Restart / Shutdown with active audio stream teardown).
+2. **Configure environment variables**:
+   ```bash
+   cp .env.example .env.local
+   ```
+   Fill in `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (server-only), and `NEXT_PUBLIC_APP_URL`.
+   > When Supabase credentials are absent, the UI displays an explicit setup state and never fabricates accounts or local mock library data.
 
-### 🔊 Realtime Audio Engine & DSP Test Bench
-- **Cross-Platform Audio Backends**:
-  - **WASAPI** (Windows): Shared and Exclusive modes, event-driven streaming, device enumeration, sample-rate conversion (Sinc & Linear), and File Playback, Audio Interface Input, and Windows System Loopback sources.
-  - **JACK** (Linux/macOS): Native JACK client streaming and port routing.
-  - **Simulation Mode**: Built-in multi-channel synthetic signal generator for offline workflow and UI verification without audio hardware.
-- **Standalone DSP Test Bench (`dsp_test_bench`)**: Dedicated CLI and Win32 GUI profiler for offline WAV processing, synthetic signal generation, 22-point DSP correctness verification, multi-rate FX/WASAPI benchmarking, CPU workload telemetry, and JSON/CSV/TXT report export.
+3. **Apply Supabase database & storage migrations**:
+   Run in order against your Supabase PostgreSQL instance (via Supabase Dashboard SQL Editor or `supabase db push`):
+   - `supabase/migrations/0001_initial_schema.sql`
+   - `supabase/migrations/0002_rls_and_storage.sql`
 
----
+4. **Start development server**:
+   ```bash
+   npm run dev
+   ```
 
-## Getting Started
+5. **Run verification checks**:
+   ```bash
+   npm run typecheck
+   npm run lint
+   npm test
+   npm run build
+   ```
 
-### Prerequisites
+6. **Run end-to-end tests** (requires Playwright Chromium browser installed):
+   ```bash
+   npx playwright install chromium
+   npm run test:e2e
+   ```
 
-- **C++ Compiler**: Clang 14+, GCC 12+, or MSVC 2022+ (C++20 required for `AudioCore` console; C++17 for `audiocore` engine library)
-- **CMake**: Version 3.20 or newer
-- **SDL2**: Development headers and runtime libraries (automatically fetched on Windows/MSVC)
-- **zlib**: Required for PNG decoding and archive unpacking
-- **libxcrypt**: Required for `yescrypt` PIN hashing (`pkg-config` package `libxcrypt`)
-- **JACK Audio Connection Kit** *(optional, for Linux/macOS live audio I/O)*: `libjack-jackd2-dev`
+## Documentation
 
-#### Ubuntu / Debian Dependencies
-```bash
-sudo apt update
-sudo apt install build-essential cmake pkg-config libsdl2-dev zlib1g-dev libcrypt-dev libjack-jackd2-dev
-```
-
----
-
-### Building PRISMIX
-
-#### Linux / macOS
-```bash
-# Configure build
-cmake -B build-linux -DCMAKE_BUILD_TYPE=Release
-
-# Compile all targets (AudioCore, prismix symlink, dsp_test_bench, prismix_overdrive, and tests)
-cmake --build build-linux -j$(nproc)
-```
-
-#### Windows (PowerShell / Visual Studio)
-```powershell
-# Configure build
-cmake -B build -DCMAKE_BUILD_TYPE=Release
-
-# Compile
-cmake --build build --config Release
-```
-
----
-
-### Running PRISMIX
-
-```bash
-# Launch the mixer console (or ./build-linux/prismix on Unix)
-./build-linux/AudioCore
-
-# Open the Web Remote Console in your browser:
-# http://127.0.0.1:8888 (or custom port via PRISMIX_WEB_PORT=8888)
-```
-
-#### Console Command-Line Options (`AudioCore`)
-| Option | Description |
-|---|---|
-| `--width <w>` | Set custom window width (default: `1920`) |
-| `--height <h>` | Set custom window height (default: `1080`) |
-| `--zoom <factor>` | Set display zoom scale factor (auto-scaled on screens smaller than 1920×1080) |
-| `--real-audio-ui` | Start directly in Real Audio hardware mode |
-| `--channel-setup-preview` | Open the channel setup modal on startup |
-| `--fx-add-modal` | Open the FX Add Plugin / Preset modal on startup |
-| `--patchstorage-tab` | Open directly to the PatchStorage catalog tab in the FX modal |
-| `--qa-test` | Run the automated LVGL stability & QA test suite and write `qa_test_results.txt` |
-| `--navigation-test` | Run automated Real Audio / Simulation tab navigation verification |
-| `--screenshot <path>` | Capture a BMP screenshot of the active viewport and exit |
-| `--screenshot-tab <0..6>` | Navigate to a specific console tab (`0` = Mixer .. `6` = System) for screenshot capture |
-| `--dump-screens` | Render and capture verification screenshots across all console tabs and modals |
-
-#### DSP Test Bench Command-Line Options (`dsp_test_bench`)
-```bash
-# Run full self-test, 22-point DSP correctness suite, and pipeline benchmark
-./build-linux/tools/dsp_test_bench/dsp_test_bench --run-all
-
-# Launch the desktop DSP Test Bench GUI (Windows)
-./build/tools/dsp_test_bench/Release/dsp_test_bench.exe --gui
-
-# View all profiling, FX self-test, WASAPI device/loopback, and export flags
-./build-linux/tools/dsp_test_bench/dsp_test_bench --help
-```
-
----
-
-### Running the Test Suite
-
-PRISMIX includes CTest unit and integration suites covering core DSP nodes, dynamics & gate telemetry, reverb templates & pre-delay, sample-rate conversion, RTA spectrum analysis, LV2 & NAM hosting, PatchStorage installation, mixer scene & theme persistence, PIN/session security & system authority, Web control bridge APIs, and WASAPI/JACK backends.
-
-```bash
-# Run all registered CTest suites
-ctest --test-dir build-linux --output-on-failure
-
-# Run the complete LVGL UI & Engine QA stress suite
-./build-linux/AudioCore --qa-test
-```
-
----
-
-## License
-
-This project is licensed under the GNU General Public License v3.0. See [LICENSE](LICENSE) for details.
-
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md)
+- [docs/SECURITY.md](docs/SECURITY.md)
+- [docs/PRISMIX_INTEGRATION.md](docs/PRISMIX_INTEGRATION.md)
