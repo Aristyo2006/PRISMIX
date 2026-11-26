@@ -25,13 +25,13 @@ export function LibraryRackVisual() {
     {
       label: "Scenes",
       detail: "Mixer configurations and version history",
-      icon: <Layers className="h-4 w-4 text-[#00D5E8]" />,
+      icon: <Layers className="h-4 w-4 text-[#C6AE73]" />,
       stagger: "oobe-stagger-1",
     },
     {
       label: "Presets",
       detail: "Channel, EQ, Compressor, Gate, and Dynamics",
-      icon: <Sliders className="h-4 w-4 text-[#00D5E8]" />,
+      icon: <Sliders className="h-4 w-4 text-[#C6AE73]" />,
       stagger: "oobe-stagger-2",
     },
     {
@@ -55,7 +55,7 @@ export function LibraryRackVisual() {
           key={slot.label}
           className={`${slot.stagger} ${PANEL_CLASS} flex items-center gap-3.5 px-4 py-3.5`}
         >
-          <span className="h-7 w-1 shrink-0 rounded-full bg-[#00D5E8]" />
+          <span className="h-7 w-1 shrink-0 rounded-full bg-[#C6AE73]" />
           <div className={`${INSET_ITEM_CLASS} flex h-9 w-9 shrink-0 items-center justify-center`}>
             {slot.icon}
           </div>
@@ -73,15 +73,15 @@ export function SyncTopologyVisual() {
   return (
     <div className="w-full space-y-3.5">
       <div className={`${PANEL_CLASS} p-4`}>
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
-          <div className={`${INSET_ITEM_CLASS} p-3.5`}>
+        <div className="grid grid-cols-1 items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
+          <div className={`${INSET_ITEM_CLASS} p-3 sm:p-3.5`}>
             <p className="text-sm font-semibold text-[#F5F5F5]">PRISMIX Studio</p>
             <p className="mt-0.5 text-xs text-[#B0B0B0]">Local workstation</p>
           </div>
 
-          <div className="flex w-20 flex-col items-center gap-2 sm:w-28" aria-hidden="true">
+          <div className="mx-auto flex w-24 flex-col items-center gap-2 sm:w-20 md:w-24" aria-hidden="true">
             <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-              <span className="oobe-packet-right absolute top-0 left-0 h-full w-6 rounded-full bg-[#00D5E8]" />
+              <span className="oobe-packet-right absolute top-0 left-0 h-full w-6 rounded-full bg-[#C6AE73]" />
             </div>
             <ArrowLeftRight className="h-3.5 w-3.5 text-[#5EA8B6]" />
             <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-white/10">
@@ -89,7 +89,7 @@ export function SyncTopologyVisual() {
             </div>
           </div>
 
-          <div className={`${INSET_ITEM_CLASS} p-3.5 text-right`}>
+          <div className={`${INSET_ITEM_CLASS} p-3 sm:p-3.5 sm:text-right`}>
             <p className="text-sm font-semibold text-[#F5F5F5]">Cloud Recall</p>
             <p className="mt-0.5 text-xs text-[#B0B0B0]">Private vault</p>
           </div>
@@ -116,13 +116,13 @@ export function DevicePairingVisual() {
     {
       title: "Short-Lived Code",
       subtitle: "Single-use pairing code with 10-minute expiry",
-      icon: <KeyRound className="h-4 w-4 text-[#00D5E8]" />,
+      icon: <KeyRound className="h-4 w-4 text-[#C6AE73]" />,
       stagger: "oobe-stagger-1",
     },
     {
       title: "Browser Approval",
       subtitle: "Approve the connection from your Devices page",
-      icon: <ShieldCheck className="h-4 w-4 text-[#00D5E8]" />,
+      icon: <ShieldCheck className="h-4 w-4 text-[#C6AE73]" />,
       stagger: "oobe-stagger-2",
     },
     {
@@ -158,7 +158,7 @@ export function DevicePairingVisual() {
                     y1="0"
                     x2="6"
                     y2="18"
-                    stroke="#00D5E8"
+                    stroke="#C6AE73"
                     strokeWidth="1.5"
                     strokeDasharray="4 4"
                     className="oobe-flow-line"
@@ -189,14 +189,14 @@ export function AccountSecurityVisual({
   const isRegister = mode === "register";
 
   return (
-    <div className="flex w-full items-center justify-center py-6">
+    <div className="flex w-full items-center justify-center py-2 sm:py-4 md:py-6">
       <div
         key={mode}
-        className="oobe-user-morph relative flex h-48 w-48 items-center justify-center rounded-full border border-[#1A1A1A] bg-[#080808]/95 shadow-[inset_1px_1px_0_rgba(255,255,255,0.045),inset_-1px_-1px_0_rgba(0,0,0,0.85),0_12px_32px_rgba(0,0,0,0.9)]"
+        className="oobe-user-morph relative flex h-28 w-28 items-center justify-center rounded-full border border-[#1A1A1A] bg-[#080808]/95 shadow-[inset_1px_1px_0_rgba(255,255,255,0.045),inset_-1px_-1px_0_rgba(0,0,0,0.85),0_12px_32px_rgba(0,0,0,0.9)] sm:h-36 sm:w-36 md:h-48 md:w-48"
       >
         <svg
           viewBox="0 0 120 120"
-          className="h-36 w-36"
+          className="h-20 w-20 sm:h-28 sm:w-28 md:h-36 md:w-36"
           role="img"
           aria-label={isRegister ? "Create account" : "Sign in"}
         >
@@ -206,7 +206,7 @@ export function AccountSecurityVisual({
             cy="60"
             r="52"
             fill="none"
-            stroke={isRegister ? "rgba(0, 213, 232, 0.32)" : "rgba(34, 197, 94, 0.34)"}
+            stroke={isRegister ? "rgba(198, 174, 115, 0.34)" : "rgba(34, 197, 94, 0.34)"}
             strokeWidth="1.5"
             strokeDasharray="4 6"
             className="transition-all duration-500"
@@ -244,7 +244,7 @@ export function AccountSecurityVisual({
               cy="0"
               r="14"
               fill="#121212"
-              stroke={isRegister ? "#00D5E8" : "#22C55E"}
+              stroke={isRegister ? "#C6AE73" : "#22C55E"}
               strokeWidth="2"
               className="transition-colors duration-300"
             />
@@ -263,7 +263,7 @@ export function AccountSecurityVisual({
                 y1="0"
                 x2="5.5"
                 y2="0"
-                stroke="#00D5E8"
+                stroke="#C6AE73"
                 strokeWidth="2.4"
                 strokeLinecap="round"
               />
@@ -272,7 +272,7 @@ export function AccountSecurityVisual({
                 y1="-5.5"
                 x2="0"
                 y2="5.5"
-                stroke="#00D5E8"
+                stroke="#C6AE73"
                 strokeWidth="2.4"
                 strokeLinecap="round"
               />

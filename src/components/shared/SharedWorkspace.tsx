@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Download, Trash2, Users } from "lucide-react";
 import { RaisedPanel } from "@/components/ui/NeumorphicSurface";
+import { TableSkeleton } from "@/components/ui/Skeleton";
 import { EmptyState, StatusBanner, formatBytes, formatRelativeDate } from "@/components/ui/Primitives";
 
 interface ShareItem {
@@ -84,7 +85,7 @@ export function SharedWorkspace() {
       <div className="border-b border-[var(--border-subtle)] pb-3">
         <h1 className="text-lg font-semibold text-[var(--text-primary)]">Shared</h1>
         <p className="text-xs text-[var(--text-secondary)]">
-          Explicitly shared files received from collaborators and outbound shares you control.
+          Files shared with you and by you.
         </p>
       </div>
 
@@ -98,9 +99,7 @@ export function SharedWorkspace() {
           Shared With Me
         </h2>
         {loading ? (
-          <RaisedPanel padding="lg" className="text-center text-xs text-[var(--text-secondary)]">
-            Loading shares...
-          </RaisedPanel>
+          <TableSkeleton rows={3} />
         ) : sharedWithMe.length === 0 ? (
           <EmptyState
             icon={<Users className="h-4 w-4" />}

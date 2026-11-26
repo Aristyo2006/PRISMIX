@@ -127,23 +127,23 @@ export default async function HomePage() {
           <div>
             <h1 className="text-lg font-semibold text-[var(--text-primary)]">Home</h1>
             <p className="text-xs text-[var(--text-secondary)]">
-              Recent PRISMIX library items, quick recall access, connected devices, and storage quota.
+              Recent items, connected devices, and storage.
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:items-center">
             <Link
               href="/library"
-              className="neu-control inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--surface-hover)]"
+              className="neu-control inline-flex h-8 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--surface-hover)]"
             >
-              <FolderOpen className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
-              Open My Library
+              <FolderOpen className="h-3.5 w-3.5 shrink-0 text-[var(--accent-primary)]" />
+              My Library
             </Link>
             <Link
               href="/scenes"
-              className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[var(--accent-primary)] px-3 text-xs font-semibold text-[var(--accent-primary-fg)] hover:bg-[var(--accent-primary-hover)]"
+              className="inline-flex h-8 items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-[var(--accent-primary)] px-3 text-xs font-semibold text-[var(--accent-primary-fg)] hover:bg-[var(--accent-primary-hover)]"
             >
-              <Layers className="h-3.5 w-3.5" />
-              Manage Scenes
+              <Layers className="h-3.5 w-3.5 shrink-0" />
+              Scenes
             </Link>
           </div>
         </div>

@@ -6,6 +6,7 @@ import { FxParameterEditor } from "@/components/editors/FxParameterEditor";
 import { NeumorphicButton } from "@/components/ui/NeumorphicButton";
 import { NeumorphicInput, NeumorphicSelect } from "@/components/ui/NeumorphicInput";
 import { RaisedPanel } from "@/components/ui/NeumorphicSurface";
+import { CardGridSkeleton } from "@/components/ui/Skeleton";
 import {
   ConfirmDialog,
   EmptyState,
@@ -216,17 +217,17 @@ export function FxWorkspace() {
         <div>
           <h1 className="text-lg font-semibold text-[var(--text-primary)]">FX Library</h1>
           <p className="text-xs text-[var(--text-secondary)]">
-            Official PRISMIX AudioCore DSP catalog and user-imported LV2 / external FX parameter metadata.
+            Built-in effects and custom FX presets.
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <NeumorphicButton variant="secondary" onClick={() => setUploadOpen(true)}>
+        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:items-center">
+          <NeumorphicButton variant="secondary" onClick={() => setUploadOpen(true)} className="w-full sm:w-auto">
             <Upload className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
-            Upload LV2 / TTL
+            Upload FX
           </NeumorphicButton>
-          <NeumorphicButton variant="primary" onClick={() => setCreateOpen(true)}>
+          <NeumorphicButton variant="primary" onClick={() => setCreateOpen(true)} className="w-full sm:w-auto">
             <Plus className="h-3.5 w-3.5" />
-            Register FX Metadata
+            Register FX
           </NeumorphicButton>
         </div>
       </div>
@@ -237,7 +238,7 @@ export function FxWorkspace() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search FX by name, category, or URI..."
-          className="h-8 min-w-[220px] flex-1"
+          className="h-8 w-full sm:w-auto sm:min-w-[200px] sm:flex-1"
         />
         <NeumorphicSelect
           value={categoryFilter}
@@ -276,9 +277,7 @@ export function FxWorkspace() {
           Your Custom &amp; Imported FX Configurations
         </h2>
         {loading ? (
-          <RaisedPanel padding="lg" className="text-center text-xs text-[var(--text-secondary)]">
-            Loading FX assets...
-          </RaisedPanel>
+          <CardGridSkeleton count={3} />
         ) : filteredUserFx.length === 0 ? (
           <EmptyState
             icon={<Activity className="h-4 w-4" />}

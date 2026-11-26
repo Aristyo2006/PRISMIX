@@ -29,8 +29,8 @@ export const DARK_THEME_TOKENS = {
   textPrimary: "#F5F5F5",
   textSecondary: "#999999",
   textMuted: "#6B6B6B",
-  accentPrimary: "#00D5E8",
-  accentPrimaryHover: "#38BDF8",
+  accentPrimary: "#C6AE73",
+  accentPrimaryHover: "#D8C28B",
   accentSecondary: "#5EA8B6",
   accentBronze: "#C6AE73",
 } as const;
@@ -45,8 +45,8 @@ export const LIGHT_THEME_TOKENS = {
   textPrimary: "#1A1B17",
   textSecondary: "#4A4C43",
   textMuted: "#6E7066",
-  accentPrimary: "#0093A3",
-  accentPrimaryHover: "#0284C7",
+  accentPrimary: "#8C6F32",
+  accentPrimaryHover: "#745B26",
   accentSecondary: "#4A8C99",
-  accentBronze: "#9A7D3E",
+  accentBronze: "#8C6F32",
 } as const;

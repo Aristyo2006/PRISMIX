@@ -5,6 +5,7 @@ import { CheckCircle2, KeyRound, Pencil, Radio, RefreshCw, ShieldAlert, XCircle 
 import { NeumorphicButton } from "@/components/ui/NeumorphicButton";
 import { NeumorphicInput } from "@/components/ui/NeumorphicInput";
 import { RaisedPanel } from "@/components/ui/NeumorphicSurface";
+import { TableSkeleton } from "@/components/ui/Skeleton";
 import {
   ConfirmDialog,
   EmptyState,
@@ -166,10 +167,10 @@ export function DevicesWorkspace({ initialCode = "" }: { initialCode?: string })
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
         <div>
           <h1 className="text-lg font-semibold text-[var(--text-primary)]">
-            Devices &amp; Synchronization
+            Devices
           </h1>
           <p className="text-xs text-[var(--text-secondary)]">
-            Approve PRISMIX Studio pairing requests, manage revocable device tokens, and resolve sync conflicts.
+            Manage your paired PRISMIX devices and sync.
           </p>
         </div>
         <NeumorphicButton variant="secondary" onClick={() => void loadAll()}>
@@ -233,9 +234,7 @@ export function DevicesWorkspace({ initialCode = "" }: { initialCode?: string })
           Registered Devices
         </h2>
         {loading ? (
-          <RaisedPanel padding="lg" className="text-center text-xs text-[var(--text-secondary)]">
-            Loading devices...
-          </RaisedPanel>
+          <TableSkeleton rows={3} />
         ) : devices.length === 0 ? (
           <EmptyState
             icon={<Radio className="h-4 w-4" />}

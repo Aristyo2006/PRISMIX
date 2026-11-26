@@ -45,9 +45,9 @@ export function AuthSplitLayout({ variant, children }: AuthSplitLayoutProps) {
   const copy = VARIANT_COPY[variant];
 
   return (
-    <div className="grid min-h-screen w-full grid-cols-1 overflow-x-hidden bg-[var(--background)] text-[var(--text-primary)] lg:grid-cols-12">
-      {/* Left Brand & Studio Stage */}
-      <aside className="relative flex flex-col justify-between overflow-hidden bg-[var(--oobe-stage-bg)] px-6 py-6 text-[#F5F5F5] sm:px-10 lg:col-span-6 lg:min-h-screen lg:px-14 lg:py-12">
+    <div className="grid min-h-dvh w-full grid-cols-1 overflow-x-clip bg-[var(--background)] text-[var(--text-primary)] lg:grid-cols-12">
+      {/* Left Brand & Studio Stage — desktop only so mobile jumps straight to the form */}
+      <aside className="relative hidden flex-col justify-between overflow-hidden bg-[var(--oobe-stage-bg)] px-14 py-12 text-[#F5F5F5] lg:col-span-6 lg:flex lg:min-h-dvh">
         {/* Official PRISMIX console background preserved intact */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -63,7 +63,7 @@ export function AuthSplitLayout({ variant, children }: AuthSplitLayoutProps) {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 hidden w-24 lg:block"
+          className="pointer-events-none absolute inset-y-0 right-0 w-24"
           style={{ background: "var(--oobe-visual-edge-fade)" }}
         />
 
@@ -79,26 +79,35 @@ export function AuthSplitLayout({ variant, children }: AuthSplitLayoutProps) {
         </div>
 
         {/* Center Brand Headline & Description */}
-        <div className="relative z-10 my-4 max-w-lg lg:my-auto lg:py-10">
-          <h2 className="oobe-stagger-1 text-2xl font-semibold leading-[1.15] tracking-tight text-[#F5F5F5] sm:text-3xl lg:text-4xl">
+        <div className="relative z-10 my-auto max-w-lg py-10">
+          <h2 className="oobe-stagger-1 text-4xl font-semibold leading-[1.15] tracking-tight text-[#F5F5F5]">
             {copy.headline}
           </h2>
-          <p className="oobe-stagger-2 mt-3 max-w-md text-sm leading-relaxed text-[#B8BAB2] sm:text-base">
+          <p className="oobe-stagger-2 mt-3 max-w-md text-base leading-relaxed text-[#B8BAB2]">
             {copy.description}
           </p>
         </div>
 
-        <div className="hidden h-5 lg:block" aria-hidden="true" />
+        <div className="h-5" aria-hidden="true" />
       </aside>
 
       {/* Right Authentication Panel */}
-      <main className="flex flex-col justify-between bg-[var(--oobe-foreground-bg)] px-6 py-6 sm:px-10 sm:py-8 lg:col-span-6 lg:min-h-screen lg:border-l lg:border-[var(--border-subtle)] lg:px-14 lg:py-10">
-        <header className="flex items-center justify-end">
-          <ThemeToggle />
+      <main className="flex flex-col justify-between bg-[var(--oobe-foreground-bg)] px-4 py-4 sm:px-8 sm:py-6 lg:col-span-6 lg:min-h-dvh lg:border-l lg:border-[var(--border-subtle)] lg:px-14 lg:py-10">
+        <header className="flex items-center justify-between gap-3">
+          <Link
+            href="/welcome"
+            aria-label="PRISMIX Cloud Recall home"
+            className="inline-flex items-center rounded-md lg:hidden"
+          >
+            <BrandMark size="sm" altText="" />
+          </Link>
+          <div className="ml-auto">
+            <ThemeToggle />
+          </div>
         </header>
 
-        <section className="my-auto flex w-full items-center justify-center py-6 lg:py-10">
-          <div className="neu-raised oobe-auth-morph w-full max-w-[440px] rounded-xl p-6 sm:p-9">
+        <section className="my-auto flex w-full items-center justify-center py-4 sm:py-6 lg:py-8">
+          <div className="neu-raised oobe-auth-morph w-full max-w-[440px] rounded-xl p-5 sm:p-8">
             {children}
           </div>
         </section>

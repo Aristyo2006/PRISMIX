@@ -1,6 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
+import { SiteLaunchIntro } from "@/components/ui/SiteLaunchIntro";
+import { loadOfficialLogoSvg } from "@/lib/brand-svg";
 import { THEME_STORAGE_KEY } from "@/lib/theme/tokens";
 import "./globals.css";
 
@@ -23,13 +25,20 @@ export const metadata: Metadata = {
   },
 };
 
-const THEME_INIT_SCRIPT = `(function(){try{var k='${THEME_STORAGE_KEY}';var p=localStorage.getItem(k);var m='dark';if(p==='light'||p==='dark'){m=p;}else if(p==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){m='light';}document.documentElement.dataset.theme=m;}catch(e){document.documentElement.dataset.theme='dark';}})();`;
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
+
+const THEME_INIT_SCRIPT = `(function(){try{var k='${THEME_STORAGE_KEY}';var p=localStorage.getItem(k);var m='dark';if(p==='light'||p==='dark'){m=p;}else if(p==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){m='light';}document.documentElement.dataset.theme=m;}catch(e){document.documentElement.dataset.theme='dark';}try{var r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r&&location.pathname!=='/welcome'&&sessionStorage.getItem('prismix_launch_intro_v1')!=='1'){document.documentElement.dataset.launchIntro='pending';}}catch(e){}})();`;
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const logoSvgMarkup = loadOfficialLogoSvg();
+
   return (
     <html
       lang="en"
@@ -40,8 +49,11 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-full bg-[var(--background)] text-[var(--text-primary)] antialiased">
-        <ThemeProvider>{children}</ThemeProvider>
+      <body className="min-h-full overflow-x-clip bg-[var(--background)] text-[var(--text-primary)] antialiased">
+        <ThemeProvider>
+          <SiteLaunchIntro logoSvgMarkup={logoSvgMarkup} />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -57,12 +57,12 @@ export function OOBEStepLayout({
 
   return (
     <div
-      className={`min-h-screen w-full grid grid-cols-1 lg:grid-cols-12 bg-[var(--background)] text-[var(--text-primary)] ${
+      className={`min-h-dvh w-full grid grid-cols-1 overflow-x-clip lg:grid-cols-12 bg-[var(--background)] text-[var(--text-primary)] ${
         isExiting ? "oobe-exit-workspace" : ""
       }`}
     >
-      {/* Left Studio Visual Stage — dedicated imagery & animated hardware visuals */}
-      <aside className="relative flex flex-col justify-between overflow-hidden bg-[var(--oobe-stage-bg)] px-6 py-6 text-[#F5F5F5] lg:col-span-5 lg:min-h-screen lg:px-10 lg:py-8">
+      {/* Left Studio Visual Stage — desktop only so mobile focuses on primary content */}
+      <aside className="relative hidden flex-col justify-between overflow-hidden bg-[var(--oobe-stage-bg)] px-10 py-8 text-[#F5F5F5] lg:col-span-5 lg:flex lg:min-h-dvh">
         {/* User-provided PRISMIX Studio console background preserved intact */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -78,7 +78,7 @@ export function OOBEStepLayout({
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 hidden w-24 lg:block"
+          className="pointer-events-none absolute inset-y-0 right-0 w-24"
           style={{ background: "var(--oobe-visual-edge-fade)" }}
         />
 
@@ -90,62 +90,76 @@ export function OOBEStepLayout({
         {/* Visual Slot */}
         <div
           key={`visual-${stepIndex}`}
-          className="oobe-visual-enter relative z-10 my-6 flex flex-1 flex-col items-center justify-center lg:my-8"
+          className="oobe-visual-enter relative z-10 my-8 flex flex-1 flex-col items-center justify-center"
         >
           <div className="w-full max-w-md">{visual}</div>
         </div>
       </aside>
 
-      {/* Right Solid Foreground Content Stage — clean typography & high readability */}
-      <main className="flex flex-col justify-between bg-[var(--oobe-foreground-bg)] px-6 py-6 sm:px-10 sm:py-8 lg:col-span-7 lg:min-h-screen lg:border-l lg:border-[var(--border-subtle)] lg:px-14 lg:py-10">
-        {/* Top Bar with Theme Switcher */}
-        <header className="flex items-center justify-end gap-4">
-          <ThemeToggle />
+      {/* Right Solid Foreground Content Stage — locked top/bottom bars with scrollable middle on mobile/landscape */}
+      <main className="flex h-dvh flex-col overflow-hidden bg-[var(--oobe-foreground-bg)] lg:col-span-7 lg:h-auto lg:min-h-dvh lg:justify-between lg:overflow-visible lg:border-l lg:border-[var(--border-subtle)] lg:px-14 lg:py-10">
+        {/* Top Bar locked at top with Logo, Progress Bar, and Theme Switcher */}
+        <header className="shrink-0 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-[var(--border-subtle)] bg-[var(--oobe-foreground-bg)] px-4 py-2.5 sm:flex-nowrap sm:px-8 lg:border-b-0 lg:bg-transparent lg:px-0 lg:py-0">
+          <div className="shrink-0 lg:hidden">
+            <BrandMark size="sm" altText="" />
+          </div>
+
+          <div className="order-3 w-full sm:order-none sm:max-w-[240px] sm:flex-1 lg:max-w-xs">
+            <OOBEProgress
+              compact
+              currentStep={stepIndex}
+              totalSteps={totalSteps}
+              stepTitles={stepTitles}
+              maxReachableStep={maxReachableStep}
+              onSelectStep={onSelectStep}
+            />
+          </div>
+
+          <div className="shrink-0">
+            <ThemeToggle />
+          </div>
         </header>
 
-        {/* Controlled Reading Width Content */}
-        <section
-          aria-labelledby="oobe-step-title"
-          className="my-auto flex w-full justify-center py-4 lg:py-8"
-        >
-          <div
-            key={`step-content-${stepIndex}`}
-            className={`w-full max-w-xl ${slideClass}`}
+        {/* Scrollable Middle Content */}
+        <div className="flex flex-1 overflow-y-auto px-4 py-5 sm:px-8 sm:py-6 lg:overflow-visible lg:px-0 lg:py-6">
+          <section
+            aria-labelledby="oobe-step-title"
+            className="my-auto flex w-full justify-center"
           >
-            <div className="space-y-3">
-              <h1
-                id="oobe-step-title"
-                className="text-3xl font-semibold leading-[1.12] tracking-tight text-[var(--text-primary)] sm:text-4xl"
-              >
-                {title}
-              </h1>
-              <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-                {subtitle}
-              </p>
+            <div
+              key={`step-content-${stepIndex}`}
+              className={`w-full max-w-xl ${slideClass}`}
+            >
+              <div className="space-y-2.5 sm:space-y-3">
+                <h1
+                  id="oobe-step-title"
+                  className="text-2xl font-semibold leading-[1.15] tracking-tight text-[var(--text-primary)] sm:text-3xl lg:text-4xl"
+                >
+                  {title}
+                </h1>
+                <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+                  {subtitle}
+                </p>
+              </div>
+
+              <div className="mt-5 sm:mt-7">{children}</div>
             </div>
+          </section>
+        </div>
 
-            <div className="mt-7">{children}</div>
+        {/* Bottom Navigation locked at bottom on mobile/landscape */}
+        <footer className="shrink-0 w-full border-t border-[var(--border-subtle)] bg-[var(--oobe-foreground-bg)] px-4 py-3 sm:px-8 sm:py-3.5 lg:border-t-0 lg:bg-transparent lg:px-0 lg:py-0">
+          <div className="mx-auto w-full max-w-xl lg:border-t lg:border-[var(--border-subtle)] lg:pt-6">
+            <OnboardingNavigation
+              canGoBack={canGoBack}
+              canGoNext={canGoNext}
+              showSkip={showSkip}
+              nextLabel={nextLabel}
+              onBack={onBack}
+              onNext={onNext}
+              onSkip={onSkip}
+            />
           </div>
-        </section>
-
-        {/* Consistently Positioned Bottom Navigation & Progress */}
-        <footer className="mx-auto w-full max-w-xl space-y-5 border-t border-[var(--border-subtle)] pt-6">
-          <OnboardingNavigation
-            canGoBack={canGoBack}
-            canGoNext={canGoNext}
-            showSkip={showSkip}
-            nextLabel={nextLabel}
-            onBack={onBack}
-            onNext={onNext}
-            onSkip={onSkip}
-          />
-          <OOBEProgress
-            currentStep={stepIndex}
-            totalSteps={totalSteps}
-            stepTitles={stepTitles}
-            maxReachableStep={maxReachableStep}
-            onSelectStep={onSelectStep}
-          />
         </footer>
       </main>
     </div>

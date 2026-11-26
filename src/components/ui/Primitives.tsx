@@ -37,12 +37,12 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+      className="modal-backdrop-enter fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/65 p-3 backdrop-blur-md sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label={title}
     >
-      <div className={`neu-raised w-full ${maxWidthClass} rounded-lg`}>
+      <div className={`neu-raised modal-panel-enter my-auto max-h-[calc(100dvh-1.5rem)] w-full overflow-y-auto sm:max-h-[calc(100dvh-2rem)] ${maxWidthClass} rounded-lg`}>
         <div className="flex items-start justify-between border-b border-[var(--border-subtle)] px-4 py-3">
           <div>
             <h2 className="text-sm font-semibold text-[var(--text-primary)]">{title}</h2>

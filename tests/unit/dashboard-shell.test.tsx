@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/components/theme/ThemeProvider";
 
 const mockPush = vi.fn();
 const mockRefresh = vi.fn();
+const mockSignOut = vi.fn().mockResolvedValue({ error: null });
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/",
@@ -13,7 +14,11 @@ vi.mock("next/navigation", () => ({
 }));
 
 vi.mock("@/lib/supabase/client", () => ({
-  getSupabaseBrowserClient: () => null,
+  getSupabaseBrowserClient: () => ({
+    auth: {
+      signOut: mockSignOut,
+    },
+  }),
 }));
 
 describe("Dashboard AppShell Branding & Cloud Status Indicator", () => {
@@ -137,5 +142,52 @@ describe("Dashboard AppShell Branding & Cloud Status Indicator", () => {
       });
       expect(errorBtn).toHaveAttribute("data-connection-state", "error");
     });
+  });
+
+  it("shows sign-out confirmation dialog and masks sign-out redirect with the OOBE logo intro", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ status: "ok", supabase_configured: true }),
+      }),
+    );
+
+    render(
+      <ThemeProvider>
+        <AppShell userEmail="engineer@prismix.audio" supabaseConfigured={true}>
+          <div>Dashboard body</div>
+        </AppShell>
+      </ThemeProvider>,
+    );
+
+    // Click Sign out -> opens confirmation dialog, does NOT sign out yet
+    fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
+    const dialog = screen.getByRole("dialog", { name: "Sign out" });
+    expect(dialog).toBeInTheDocument();
+    expect(mockSignOut).not.toHaveBeenCalled();
+
+    // Cancel closes dialog without signing out
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(screen.queryByRole("dialog", { name: "Sign out" })).not.toBeInTheDocument();
+    expect(mockSignOut).not.toHaveBeenCalled();
+
+    // Confirm Sign out -> shows full-screen black logo curtain, calls signOut, redirects to /login
+    vi.useFakeTimers();
+    fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
+    const confirmButtons = screen.getAllByRole("button", { name: "Sign out" });
+    fireEvent.click(confirmButtons[confirmButtons.length - 1]);
+
+    expect(
+      screen.getByRole("region", { name: "PRISMIX Cloud Recall Introduction" }),
+    ).toBeInTheDocument();
+    expect(mockSignOut).toHaveBeenCalledTimes(1);
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(950);
+    });
+
+    expect(mockPush).toHaveBeenCalledWith("/login");
+    vi.useRealTimers();
   });
 });

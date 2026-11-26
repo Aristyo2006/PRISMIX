@@ -16,6 +16,7 @@ import { FileBrowserItem } from "@/components/ui/FileBrowserItem";
 import { NeumorphicButton } from "@/components/ui/NeumorphicButton";
 import { NeumorphicInput, NeumorphicSelect } from "@/components/ui/NeumorphicInput";
 import { InsetPanel, RaisedPanel } from "@/components/ui/NeumorphicSurface";
+import { CardGridSkeleton } from "@/components/ui/Skeleton";
 import {
   ConfirmDialog,
   EmptyState,
@@ -511,7 +512,7 @@ export function LibraryBrowser({ mode, initialQuery = "" }: LibraryBrowserProps)
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Filter by filename..."
           aria-label="Filter library by filename"
-          className="h-8 min-w-[180px] flex-1"
+          className="h-8 w-full sm:w-auto sm:min-w-[180px] sm:flex-1"
         />
 
         <NeumorphicSelect
@@ -643,9 +644,7 @@ export function LibraryBrowser({ mode, initialQuery = "" }: LibraryBrowserProps)
       <div className="grid gap-4 lg:grid-cols-4">
         <div className={detailFile ? "lg:col-span-3" : "lg:col-span-4"}>
           {loading ? (
-            <RaisedPanel padding="lg" className="text-center text-xs text-[var(--text-secondary)]">
-              Loading library items...
-            </RaisedPanel>
+            <CardGridSkeleton count={6} />
           ) : folders.length === 0 && files.length === 0 ? (
             <EmptyState
               icon={<FolderIcon className="h-4 w-4" />}

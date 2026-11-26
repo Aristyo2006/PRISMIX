@@ -123,7 +123,7 @@ export function FileBrowserItem({
           className="inline-flex items-center gap-2 text-left font-medium text-[var(--text-primary)] hover:text-[var(--accent-primary)]"
         >
           <FileAudio className="h-4 w-4 shrink-0 text-[var(--text-secondary)]" />
-          <span className="max-w-[260px] truncate">{file.name}</span>
+          <span className="max-w-[140px] truncate sm:max-w-[260px]">{file.name}</span>
         </button>
       </td>
       <td className="py-2 pr-3 uppercase text-[var(--text-secondary)]">{file.item_type}</td>

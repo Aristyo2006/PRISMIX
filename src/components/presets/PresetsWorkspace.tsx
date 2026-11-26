@@ -7,6 +7,7 @@ import { EqPresetEditor } from "@/components/editors/EqPresetEditor";
 import { NeumorphicButton } from "@/components/ui/NeumorphicButton";
 import { NeumorphicInput, NeumorphicSelect, NeumorphicTextarea } from "@/components/ui/NeumorphicInput";
 import { RaisedPanel } from "@/components/ui/NeumorphicSurface";
+import { TableSkeleton } from "@/components/ui/Skeleton";
 import {
   ConfirmDialog,
   EmptyState,
@@ -215,7 +216,7 @@ export function PresetsWorkspace({ initialOpenId }: { initialOpenId?: string }) 
         <div>
           <h1 className="text-lg font-semibold text-[var(--text-primary)]">Presets</h1>
           <p className="text-xs text-[var(--text-secondary)]">
-            Structured Channel, EQ, 31-Band GEQ, Compressor, Gate, Limiter, Dynamics, and Pedalboard presets.
+            Channel, EQ, dynamics, and effect presets.
           </p>
         </div>
 
@@ -297,9 +298,7 @@ export function PresetsWorkspace({ initialOpenId }: { initialOpenId?: string }) 
       ) : null}
 
       {loading ? (
-        <RaisedPanel padding="lg" className="text-center text-xs text-[var(--text-secondary)]">
-          Loading presets...
-        </RaisedPanel>
+        <TableSkeleton rows={4} />
       ) : presets.length === 0 ? (
         <EmptyState
           icon={<Sliders className="h-4 w-4" />}

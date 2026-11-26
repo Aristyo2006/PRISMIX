@@ -4,6 +4,7 @@ interface BrandMarkProps {
   compact?: boolean;
   size?: "sm" | "md" | "lg";
   transparent?: boolean;
+  altText?: string;
   className?: string;
 }
 
@@ -19,6 +20,7 @@ export function BrandMark({
   compact = false,
   size = "md",
   transparent = false,
+  altText = "PRISMIX Cloud Recall",
   className = "",
 }: BrandMarkProps) {
   if (compact) {
@@ -29,7 +31,7 @@ export function BrandMark({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/brand/logo-mark.svg"
-          alt="PRISMIX Cloud Recall"
+          alt={altText}
           width={32}
           height={32}
           className="h-8 w-8 shrink-0 object-contain"
@@ -54,7 +56,7 @@ export function BrandMark({
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/brand/logo-cloud.svg"
-        alt="PRISMIX Cloud Recall"
+        alt={altText}
         width={180}
         height={180}
         className="h-[210%] w-auto max-w-none object-contain"

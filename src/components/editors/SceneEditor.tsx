@@ -6,6 +6,8 @@ import { NeumorphicButton } from "@/components/ui/NeumorphicButton";
 import { NeumorphicInput, NeumorphicSelect, NeumorphicTextarea } from "@/components/ui/NeumorphicInput";
 import { InsetPanel, RaisedPanel } from "@/components/ui/NeumorphicSurface";
 import { StatusBanner, formatRelativeDate } from "@/components/ui/Primitives";
+import { PrismixMixerConsole } from "@/components/editors/mixer/PrismixMixerConsole";
+import type { PrismixSceneConfigData } from "@/components/editors/mixer/types";
 import { prismixSceneConfigSchema } from "@/lib/prismix/schemas";
 import type { SceneRecord, SceneVersionRecord } from "@/types/database";
 
@@ -14,17 +16,6 @@ interface SceneEditorProps {
   versions: SceneVersionRecord[];
   onSaved: (updated: SceneRecord) => Promise<void> | void;
   onCancel: () => void;
-}
-
-interface ChannelDraft {
-  id: number;
-  name: string;
-  fader: number;
-  pan: number;
-  mute: boolean;
-  solo: boolean;
-  hpf_on: boolean;
-  hpf_frequency: number;
 }
 
 export function SceneEditor({ scene, versions, onSaved, onCancel }: SceneEditorProps) {
@@ -61,17 +52,8 @@ export function SceneEditor({ scene, versions, onSaved, onCancel }: SceneEditorP
     sampleRate !== scene.sample_rate ||
     rawJson !== initialJson;
 
-  const updateChannel = (index: number, patch: Partial<ChannelDraft>) => {
-    try {
-      const obj = JSON.parse(rawJson) as Record<string, unknown>;
-      if (!Array.isArray(obj.channels)) return;
-      const updatedChannels = obj.channels.map((ch, i) =>
-        i === index && typeof ch === "object" && ch !== null ? { ...ch, ...patch } : ch,
-      );
-      setRawJson(JSON.stringify({ ...obj, channels: updatedChannels }, null, 2));
-    } catch {
-      setError("Cannot edit channel while JSON container is malformed.");
-    }
+  const updateSceneConfig = (nextConfig: PrismixSceneConfigData) => {
+    setRawJson(JSON.stringify(nextConfig, null, 2));
   };
 
   const handleReset = () => {
@@ -254,7 +236,7 @@ export function SceneEditor({ scene, versions, onSaved, onCancel }: SceneEditorP
                   : "text-[var(--text-secondary)]"
               }`}
             >
-              Channel Strips
+              Mixer Console
             </button>
             <button
               type="button"
@@ -272,99 +254,10 @@ export function SceneEditor({ scene, versions, onSaved, onCancel }: SceneEditorP
 
         {editMode === "structured" ? (
           parsedStructured?.success ? (
-            <InsetPanel padding="none" className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead>
-                  <tr className="border-b border-[var(--border-subtle)] bg-[var(--surface-2)] text-[11px] text-[var(--text-secondary)]">
-                    <th className="px-3 py-2">CH</th>
-                    <th className="px-3 py-2">Label</th>
-                    <th className="px-3 py-2">Fader (0..1)</th>
-                    <th className="px-3 py-2">Pan (0..1)</th>
-                    <th className="px-3 py-2">HPF Hz</th>
-                    <th className="px-3 py-2">Mute</th>
-                    <th className="px-3 py-2">Solo</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--border-subtle)]">
-                  {parsedStructured.data.channels.map((ch, idx) => (
-                    <tr key={ch.id}>
-                      <td className="px-3 py-2 font-mono text-[var(--text-secondary)]">#{ch.id}</td>
-                      <td className="px-3 py-2">
-                        <input
-                          type="text"
-                          maxLength={31}
-                          value={ch.name}
-                          onChange={(e) => updateChannel(idx, { name: e.target.value })}
-                          className="neu-inset h-7 w-28 rounded px-2 text-xs text-[var(--text-primary)]"
-                        />
-                      </td>
-                      <td className="px-3 py-2 font-mono">
-                        <input
-                          type="number"
-                          min={0}
-                          max={1}
-                          step={0.01}
-                          value={Number(ch.fader.toFixed(2))}
-                          onChange={(e) =>
-                            updateChannel(idx, {
-                              fader: Math.max(0, Math.min(1, Number(e.target.value) || 0)),
-                            })
-                          }
-                          className="neu-inset h-7 w-20 rounded px-2 text-xs text-[var(--text-primary)]"
-                        />
-                      </td>
-                      <td className="px-3 py-2 font-mono">
-                        <input
-                          type="number"
-                          min={0}
-                          max={1}
-                          step={0.05}
-                          value={Number(ch.pan.toFixed(2))}
-                          onChange={(e) =>
-                            updateChannel(idx, {
-                              pan: Math.max(0, Math.min(1, Number(e.target.value) || 0)),
-                            })
-                          }
-                          className="neu-inset h-7 w-20 rounded px-2 text-xs text-[var(--text-primary)]"
-                        />
-                      </td>
-                      <td className="px-3 py-2 font-mono">
-                        <input
-                          type="number"
-                          min={20}
-                          max={20000}
-                          step={5}
-                          value={ch.hpf_frequency}
-                          onChange={(e) =>
-                            updateChannel(idx, {
-                              hpf_frequency: Math.max(
-                                20,
-                                Math.min(20000, Number(e.target.value) || 80),
-                              ),
-                            })
-                          }
-                          className="neu-inset h-7 w-20 rounded px-2 text-xs text-[var(--text-primary)]"
-                        />
-                      </td>
-                      <td className="px-3 py-2">
-                        <input
-                          type="checkbox"
-                          checked={ch.mute}
-                          onChange={(e) => updateChannel(idx, { mute: e.target.checked })}
-                        />
-                      </td>
-                      <td className="px-3 py-2">
-                        <input
-                          type="checkbox"
-                          checked={ch.solo}
-                          onChange={(e) => updateChannel(idx, { solo: e.target.checked })}
-                        />
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </InsetPanel>
+            <PrismixMixerConsole
+              config={parsedStructured.data as unknown as PrismixSceneConfigData}
+              onUpdateConfig={updateSceneConfig}
+            />
           ) : (
             <StatusBanner
               kind="info"

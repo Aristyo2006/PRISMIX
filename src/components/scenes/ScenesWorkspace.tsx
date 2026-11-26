@@ -6,6 +6,7 @@ import { SceneEditor } from "@/components/editors/SceneEditor";
 import { NeumorphicButton } from "@/components/ui/NeumorphicButton";
 import { NeumorphicInput, NeumorphicSelect } from "@/components/ui/NeumorphicInput";
 import { RaisedPanel } from "@/components/ui/NeumorphicSurface";
+import { TableSkeleton } from "@/components/ui/Skeleton";
 import {
   ConfirmDialog,
   EmptyState,
@@ -199,16 +200,16 @@ export function ScenesWorkspace({ initialOpenId }: { initialOpenId?: string }) {
         <div>
           <h1 className="text-lg font-semibold text-[var(--text-primary)]">Scenes</h1>
           <p className="text-xs text-[var(--text-secondary)]">
-            Schema-versioned PRISMIX mixer configurations with strip editing and immutable version history.
+            Your saved mixer scenes and versions.
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
-          <NeumorphicButton variant="secondary" onClick={() => setUploadOpen(true)}>
+        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:items-center">
+          <NeumorphicButton variant="secondary" onClick={() => setUploadOpen(true)} className="w-full sm:w-auto">
             <Upload className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
             Upload Scene
           </NeumorphicButton>
-          <NeumorphicButton variant="primary" onClick={() => setCreateOpen(true)}>
+          <NeumorphicButton variant="primary" onClick={() => setCreateOpen(true)} className="w-full sm:w-auto">
             <Plus className="h-3.5 w-3.5" />
             New Scene
           </NeumorphicButton>
@@ -235,9 +236,7 @@ export function ScenesWorkspace({ initialOpenId }: { initialOpenId?: string }) {
       ) : null}
 
       {loading ? (
-        <RaisedPanel padding="lg" className="text-center text-xs text-[var(--text-secondary)]">
-          Loading scenes...
-        </RaisedPanel>
+        <TableSkeleton rows={4} />
       ) : scenes.length === 0 ? (
         <EmptyState
           icon={<Layers className="h-4 w-4" />}

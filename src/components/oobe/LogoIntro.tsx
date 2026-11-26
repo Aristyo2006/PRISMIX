@@ -63,7 +63,7 @@ export function LogoIntro({
 interface CinematicIntroCurtainProps {
   logoSvgMarkup?: string | null;
   phase: "playing" | "exiting";
-  onSkip: () => void;
+  onSkip?: () => void;
 }
 
 /**
@@ -85,7 +85,7 @@ export function CinematicIntroCurtain({
       }`}
     >
       <div
-        onClick={(e) => e.stopPropagation()}
+        onClick={onSkip ? (e) => e.stopPropagation() : undefined}
         className="flex w-full max-w-xl flex-col items-center text-center"
       >
         <LogoIntro logoSvgMarkup={logoSvgMarkup} animate size="curtain" />

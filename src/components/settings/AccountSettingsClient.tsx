@@ -101,7 +101,7 @@ export function AccountSettingsClient({
       <div className="border-b border-[var(--border-subtle)] pb-3">
         <h1 className="text-lg font-semibold text-[var(--text-primary)]">Account Settings</h1>
         <p className="text-xs text-[var(--text-secondary)]">
-          Manage your profile, theme appearance, onboarding tour, password security, and storage quota.
+          Profile, appearance, and account security.
         </p>
       </div>
 

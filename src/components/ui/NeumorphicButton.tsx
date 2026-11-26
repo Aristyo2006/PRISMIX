@@ -31,7 +31,7 @@ export function NeumorphicButton({
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center gap-1.5 rounded-md transition-colors disabled:pointer-events-none disabled:opacity-45 ${sizeClass} ${variantClass} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md transition-colors disabled:pointer-events-none disabled:opacity-45 ${sizeClass} ${variantClass} ${className}`}
       {...rest}
     >
       {children}

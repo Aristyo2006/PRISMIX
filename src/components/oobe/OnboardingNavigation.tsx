@@ -24,15 +24,15 @@ export function OnboardingNavigation({
   onSkip,
 }: OnboardingNavigationProps) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <div className="flex items-center gap-2.5">
+    <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+      <div className="flex items-center gap-2">
         {canGoBack ? (
           <NeumorphicButton
             variant="secondary"
             onClick={onBack}
-            className="h-10 px-4 text-sm"
+            className="h-9 px-3.5 text-xs sm:h-10 sm:px-4 sm:text-sm"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             <span>Back</span>
           </NeumorphicButton>
         ) : null}
@@ -41,7 +41,7 @@ export function OnboardingNavigation({
           <NeumorphicButton
             variant="ghost"
             onClick={onSkip}
-            className="h-10 px-4 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            className="h-9 px-3 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] sm:h-10 sm:px-4 sm:text-sm"
           >
             Skip setup
           </NeumorphicButton>
@@ -52,10 +52,10 @@ export function OnboardingNavigation({
         <NeumorphicButton
           variant="primary"
           onClick={onNext}
-          className="group h-10 px-6 text-sm font-semibold"
+          className="group h-9 px-5 text-xs font-semibold sm:h-10 sm:px-6 sm:text-sm"
         >
           <span>{nextLabel}</span>
-          <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 sm:h-4 sm:w-4" />
         </NeumorphicButton>
       ) : null}
     </div>

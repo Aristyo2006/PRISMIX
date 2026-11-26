@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AppShell } from "@/components/layout/AppShell";
 import { RaisedPanel } from "@/components/ui/NeumorphicSurface";
 import { SupabaseSetupState } from "@/components/ui/SupabaseSetupState";
+import { loadOfficialLogoSvg } from "@/lib/brand-svg";
 import { getAuthenticatedSession } from "@/lib/supabase/server";
 
 interface AuthenticatedShellProps {
@@ -11,6 +12,7 @@ interface AuthenticatedShellProps {
 
 export async function AuthenticatedShell({ children }: AuthenticatedShellProps) {
   const { supabase, user, configured } = await getAuthenticatedSession();
+  const logoSvgMarkup = loadOfficialLogoSvg();
 
   if (!configured || !supabase) {
     return (
@@ -77,6 +79,7 @@ export async function AuthenticatedShell({ children }: AuthenticatedShellProps) 
       supabaseConfigured={true}
       storageUsedBytes={usage?.total_bytes ?? 0}
       storageQuotaBytes={profile?.storage_quota_bytes ?? 1073741824}
+      logoSvgMarkup={logoSvgMarkup}
     >
       {children}
     </AppShell>

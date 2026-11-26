@@ -5,6 +5,7 @@ import { Cpu, Download, ExternalLink, Plus, Trash2, Upload } from "lucide-react"
 import { NeumorphicButton } from "@/components/ui/NeumorphicButton";
 import { NeumorphicInput, NeumorphicSelect } from "@/components/ui/NeumorphicInput";
 import { InsetPanel, RaisedPanel } from "@/components/ui/NeumorphicSurface";
+import { CardGridSkeleton } from "@/components/ui/Skeleton";
 import {
   ConfirmDialog,
   EmptyState,
@@ -31,7 +32,6 @@ export function NamWorkspace() {
 
   const [search, setSearch] = useState("");
   const [archFilter, setArchFilter] = useState("all");
-  const [budgetOnly, setBudgetOnly] = useState(false);
 
   const [uploadOpen, setUploadOpen] = useState(false);
   const [uploadFile, setUploadFile] = useState<File | null>(null);
@@ -80,7 +80,6 @@ export function NamWorkspace() {
     return models.filter((m) => {
       if (m.file_metadata?.is_trashed) return false;
       if (archFilter !== "all" && m.architecture !== archFilter) return false;
-      if (budgetOnly && !m.meets_realtime_budget) return false;
       if (
         search.trim() &&
         !`${m.name} ${m.author} ${m.description} ${m.source_name}`
@@ -91,7 +90,7 @@ export function NamWorkspace() {
       }
       return true;
     });
-  }, [models, archFilter, budgetOnly, search]);
+  }, [models, archFilter, search]);
 
   const handleUploadNam = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -194,17 +193,17 @@ export function NamWorkspace() {
         <div>
           <h1 className="text-lg font-semibold text-[var(--text-primary)]">NAM Library</h1>
           <p className="text-xs text-[var(--text-secondary)]">
-            Neural Amp Modeler (.nam) assets with S905X real-time budget inspection, source attribution, and licensing metadata.
+            Manage your NAM amp models.
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <NeumorphicButton variant="secondary" onClick={() => setToneOpen(true)}>
+        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:items-center">
+          <NeumorphicButton variant="secondary" onClick={() => setToneOpen(true)} className="w-full sm:w-auto">
             <Plus className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
-            Log Tone3000 Attribution
+            Tone3000
           </NeumorphicButton>
-          <NeumorphicButton variant="primary" onClick={() => setUploadOpen(true)}>
+          <NeumorphicButton variant="primary" onClick={() => setUploadOpen(true)} className="w-full sm:w-auto">
             <Upload className="h-3.5 w-3.5" />
-            Upload .nam Model
+            Upload .nam
           </NeumorphicButton>
         </div>
       </div>
@@ -215,7 +214,7 @@ export function NamWorkspace() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search NAM models by name, author, or source..."
-          className="h-8 min-w-[220px] flex-1"
+          className="h-8 w-full sm:w-auto sm:min-w-[200px] sm:flex-1"
         />
         <NeumorphicSelect
           value={archFilter}
@@ -227,14 +226,6 @@ export function NamWorkspace() {
           <option value="LSTM">LSTM</option>
           <option value="WaveNet">WaveNet</option>
         </NeumorphicSelect>
-        <label className="inline-flex items-center gap-1.5 text-xs text-[var(--text-primary)]">
-          <input
-            type="checkbox"
-            checked={budgetOnly}
-            onChange={(e) => setBudgetOnly(e.target.checked)}
-          />
-          S905X Realtime Compatible Only
-        </label>
       </div>
 
       {error ? <StatusBanner kind="error" message={error} onDismiss={() => setError(null)} /> : null}
@@ -243,9 +234,7 @@ export function NamWorkspace() {
       ) : null}
 
       {loading ? (
-        <RaisedPanel padding="lg" className="text-center text-xs text-[var(--text-secondary)]">
-          Loading NAM models...
-        </RaisedPanel>
+        <CardGridSkeleton count={3} />
       ) : filtered.length === 0 ? (
         <EmptyState
           icon={<Cpu className="h-4 w-4" />}
